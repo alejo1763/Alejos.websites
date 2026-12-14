@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALEJOS.WEBSITES — Request Your Website</title>
+  <style>
+    :root {
+      --bg: #0b1320;
+      --card: #121c2e;
+      --card-2: #18253d;
+      --text: #f3f7fc;
+      --muted: #9fb0c7;
+      --accent: #18d2b4;
+      --accent-2: #38bdf8;
+      --border: rgba(255, 255, 255, 0.1);
+      --badge-bg: rgba(24, 210, 180, 0.14);
+    }
+
+    body.theme-light {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --card-2: #eef3f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #0d9488;
+      --border: rgba(15, 23, 42, 0.12);
+      --badge-bg: rgba(2, 132, 199, 0.12);
+    }
+
+    body.theme-christmas {
+      --bg: #160c10;
+      --card: #241219;
+      --card-2: #311722;
+      --text: #fff7ed;
+      --muted: #f3c6b8;
+      --accent: #ef4444;
+      --accent-2: #22c55e;
+      --border: rgba(250, 204, 21, 0.25);
+      --badge-bg: rgba(34, 197, 94, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 60px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--accent-2);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .grid-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .option-btn.active {
+      border-color: var(--accent);
+      background: var(--badge-bg);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .option-name {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+
+    .option-desc {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 12px 0 6px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .preview-box {
+      background: var(--card-2);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      flex: 1 1 240px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #061018;
+      font-weight: 800;
+      font-size: 1rem;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      flex: 1 1 180px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 14px;
+      padding: 14px 18px;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--accent-2);
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body class="theme-dark">
+  <div class="container">
+    <div class="header">
+      <div class="brand-badge">ALEJOS.WEBSITES</div>
+      <h1>Build Your Custom Website Request</h1>
+      <p class="subtitle">
+        Pick the type of website, preview how it can look, add your details and comment below, and send it straight to Instagram DM.
+      </p>
+    </div>
+
+    <!-- 1. Look / Style Preview -->
+    <div class="card">
+      <div class="section-title">1. Choose a Visual Style (Live Preview)</div>
+      <p class="hint">Tap a look to preview the colors right here and include it in your request.</p>
+      <div class="grid-options" id="styleOptions">
+        <button type="button" class="option-btn active" data-style="Dark Modern">
+          <span class="option-name">Dark Mode</span>
+          <span class="option-desc">Sleek dark background & bold contrast</span>
+        </button>
+        <button type="button" class="option-btn" data-style="Clean Light">
+          <span class="option-name">Light Mode</span>
+          <span class="option-desc">Bright, clean & easy to read</span>
+        </button>
+        <button type="button" class="option-btn" data-style="Christmas Festive">
+          <span class="option-name">Christmas / Holiday</span>
+          <span class="option-desc">Festive red, green & gold accents</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Type of Website -->
+    <div class="card">
+      <div class="section-title">2. What Type of Website Do You Want?</div>
+      <div class="grid-options" id="typeOptions">
+        <button type="button" class="option-btn active" data-type="Restaurant & Ordering Menu">
+          <span class="option-name">Restaurant / Menu</span>
+          <span class="option-desc">Menu, photos & direct orders</span>
+        </button>
+        <button type="button" class="option-btn" data-type="Hotel & Bookings">
+          <span class="option-name">Hotel / Hospitality</span>
+          <span class="option-desc">Rooms, gallery & inquiries</span>
+        </button>
+        <button type="button" class="option-name option-btn" data-type="Business / Brand Landing Page">
+          <span class="option-name">Business / Brand</span>
+          <span class="option-desc">Services, info & contact</span>
+        </button>
+        <button type="button" class="option-btn" data-type="Custom / Other">
+          <span class="option-name">Custom Idea</span>
+          <span class="option-desc">Something unique you have in mind</span>
+        </button>
+      </div>
+
+      <label for="businessName">Your Name or Business Name</label>
+      <input type="text" id="businessName" placeholder="e.g. Faro del Gusto / Alex" />
+
+      <label for="howYouWantIt">How Do You Want It to Work & Look?</label>
+      <textarea id="howYouWantIt" placeholder="Tell me about sections, colors, menu items, buttons, or features you want..."></textarea>
+
+      <label for="commentBox">Extra Comment (Bottom Note)</label>
+      <textarea id="commentBox" placeholder="Any extra comment, timeline, or question..."></textarea>
+    </div>
+
+    <!-- 3. Generated DM Message & Send -->
+    <div class="card">
+      <div class="section-title">3. Send Directly to Instagram DM</div>
+      <p class="hint">
+        Tapping <strong>Send to Instagram DM</strong> copies your message and opens Instagram so you can paste & send right away.
+      </p>
+      <div class="preview-box" id="messagePreview"></div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="sendDmBtn">Send to Instagram DM</button>
+        <button type="button" class="btn-secondary" id="copyBtn">Copy Message</button>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    // Replace "alejos.websites" below with your exact Instagram username if different
+    const INSTAGRAM_USERNAME = "alejos.websites";
+
+    let selectedStyle = "Dark Modern";
+    let selectedType = "Restaurant & Ordering Menu";
+
+    const businessNameEl = document.getElementById("businessName");
+    const howYouWantItEl = document.getElementById("howYouWantIt");
+    const commentBoxEl = document.getElementById("commentBox");
+    const previewEl = document.getElementById("messagePreview");
+    const statusEl = document.getElementById("statusMsg");
+
+    function applyThemeClass(styleName) {
+      document.body.classList.remove("theme-dark", "theme-light", "theme-christmas");
+      if (styleName === "Clean Light") {
+        document.body.classList.add("theme-light");
+      } else if (styleName === "Christmas Festive") {
+        document.body.classList.add("theme-christmas");
+      } else {
+        document.body.classList.add("theme-dark");
+      }
+    }
+
+    function buildMessage() {
+      const name = businessNameEl.value.trim() || "Not specified";
+      const details = howYouWantItEl.value.trim() || "Not specified";
+      const comment = commentBoxEl.value.trim() || "None";
+
+      return [
+        "Hi Alejos.websites! I want to request a website:",
+        `- Name / Business: ${name}`,
+        `- Website Type: ${selectedType}`,
+        `- Visual Style: ${selectedStyle}`,
+        `- How I want it: ${details}`,
+        `- Comment: ${comment}`
+      ].join("\n");
+    }
+
+    function updatePreview() {
+      previewEl.textContent = buildMessage();
+    }
+
+    document.querySelectorAll("#styleOptions .option-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#styleOptions .option-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedStyle = btn.dataset.style;
+        applyThemeClass(selectedStyle);
+        updatePreview();
+      });
+    });
+
+    document.querySelectorAll("#typeOptions .option-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#typeOptions .option-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedType = btn.dataset.type;
+        updatePreview();
+      });
+    });
+
+    [businessNameEl, howYouWantItEl, commentBoxEl].forEach((input) => {
+      input.addEventListener("input", updatePreview);
+    });
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(temp);
+        return ok;
+      }
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const ok = await copyText(buildMessage());
+      statusEl.textContent = ok
+        ? "Message copied! Paste it into Instagram DM."
+        : "Select the preview box above to copy manually.";
+    });
+
+    document.getElementById("sendDmBtn").addEventListener("click", async () => {
+      const msg = buildMessage();
+      const copied = await copyText(msg);
+      const igUrl = `https://ig.me/m/${encodeURIComponent(INSTAGRAM_USERNAME)}`;
+      statusEl.textContent = copied
+        ? "Copied to clipboard! Opening Instagram DM so you can paste and send."
+        : "Opening Instagram DM — copy the preview text above if needed.";
+      window.open(igUrl, "_blank", "noopener,noreferrer");
+    });
+
+    updatePreview();
+  </script>
+</body>
+</html>
