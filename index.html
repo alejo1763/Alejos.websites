@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="AF WEBSITES — Diseño web a medida con base legal, gestión real de cookies y preparación técnica para Google." />
+  <title>AF WEBSITES — Solicita Tu Página Web</title>
+  <style>
+    :root {
+      --bg: #0b1320;
+      --card: #121c2e;
+      --card-2: #18253d;
+      --text: #f3f7fc;
+      --muted: #9fb0c7;
+      --accent: #18d2b4;
+      --accent-2: #38bdf8;
+      --border: rgba(255, 255, 255, 0.1);
+      --badge-bg: rgba(24, 210, 180, 0.14);
+    }
+
+    body.theme-light {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --card-2: #eef3f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #0d9488;
+      --border: rgba(15, 23, 42, 0.12);
+      --badge-bg: rgba(2, 132, 199, 0.12);
+    }
+
+    body.theme-christmas {
+      --bg: #160c10;
+      --card: #241219;
+      --card-2: #311722;
+      --text: #fff7ed;
+      --muted: #f3c6b8;
+      --accent: #ef4444;
+      --accent-2: #22c55e;
+      --border: rgba(250, 204, 21, 0.25);
+      --badge-bg: rgba(34, 197, 94, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .welcome-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .welcome-card {
+      max-width: 480px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 24px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--accent-2);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .welcome-title {
+      font-size: clamp(1.6rem, 5vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .welcome-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+      line-height: 1.45;
+    }
+
+    .lang-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .lang-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--badge-bg);
+    }
+
+    .lang-btn strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .lang-btn span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+      display: none;
+    }
+
+    .container.visible {
+      display: block;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .switch-lang-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    /* Checklist / ITV Web */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .check-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .check-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+    }
+
+    .check-item strong {
+      font-size: 0.95rem;
+    }
+
+    .check-item p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .google-box {
+      margin-top: 12px;
+      background: var(--card-2);
+      border: 1px dashed var(--accent-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .google-box code {
+      background: var(--bg);
+      color: var(--accent);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+
+    .grid-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .option-btn.active {
+      border-color: var(--accent);
+      background: var(--badge-bg);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .option-name {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+
+    .option-desc {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .plan-card {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .plan-card.active {
+      border-color: var(--accent);
+      background: var(--badge-bg);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent-2);
+    }
+
+    .plan-list {
+      list-style: none;
+      display: grid;
+      gap: 5px;
+      font-size: 0.79rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .plan-list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .plan-why {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.77rem;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 12px 0 6px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .preview-box {
+      background: var(--card-2);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      flex: 1 1 240px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #061018;
+      font-weight: 800;
+      font-size: 1rem;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      flex: 1 1 180px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 14px;
+      padding: 14px 18px;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--accent-2);
+      min-height: 20px;
+    }
+
+    /* Footer */
+    .policy-footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .policy-link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-2);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    /* Cookie Banner */
+    .cookie-banner {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 90;
+    }
+
+    .cookie-banner.show {
+      display: flex;
+    }
+
+    .cookie-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .cookie-text strong {
+      color: var(--text);
+    }
+
+    .cookie-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cookie-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .cookie-accept {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #061018;
+      border: none;
+    }
+
+    .cookie-reject {
+      background: var(--card-2);
+      color: var(--text);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .close-modal-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--badge-bg);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .policy-list {
+      display: grid;
+      gap: 10px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .policy-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .policy-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body class="theme-dark">
+  <!-- First Portrait: Language Gate -->
+  <section class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-card">
+      <div class="brand-badge">AF WEBSITES</div>
+      <h2 class="welcome-title">Do you speak English or Español?</h2>
+      <p class="welcome-sub">
+        Choose your language to customize your website idea and send it straight to Instagram DM.<br />
+        Elige tu idioma para armar la idea de tu página web y enviarla directo por DM.
+      </p>
+      <div class="lang-buttons">
+        <button type="button" class="lang-btn" onclick="selectLanguage('en')">
+          <strong>English</strong>
+          <span>Continue in English</span>
+        </button>
+        <button type="button" class="lang-btn" onclick="selectLanguage('es')">
+          <strong>Español</strong>
+          <span>Continuar en Español</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Website Request Builder -->
+  <div class="container" id="mainApp">
+    <div class="top-bar">
+      <div class="brand-badge" style="margin-bottom:0;">AF WEBSITES</div>
+      <button type="button" class="switch-lang-btn" id="toggleLangBtn">EN / ES</button>
+    </div>
+
+    <div class="header">
+      <h1 id="heroTitle">Arma la Idea de Tu Página Web</h1>
+      <p class="subtitle" id="heroSubtitle">
+        Una web no es solo diseño, es todo lo que no se ve. Nosotros nos encargamos de eso; tú a lo tuyo, tu negocio.
+      </p>
+    </div>
+
+    <!-- 0. 3 Comprobaciones (ITV Web) -->
+    <div class="card">
+      <div class="section-title" id="secItvTitle">¿Tu web pasaría la ITV? Las 3 comprobaciones clave</div>
+      <p class="hint" id="secItvHint">
+        Antes de publicar cualquier página en AF WEBSITES revisamos estos tres puntos para que esté lista de verdad:
+      </p>
+      <div class="check-grid">
+        <div class="check-item">
+          <span class="check-num" id="chk1Num">Comprobación 1</span>
+          <strong id="chk1Title">Los papeles al día</strong>
+          <p id="chk1Desc">Aviso legal, política de privacidad y política de cookies visibles para evitar sanciones o reclamos.</p>
+        </div>
+        <div class="check-item">
+          <span class="check-num" id="chk2Num">Comprobación 2</span>
+          <strong id="chk2Title">Cookies de verdad</strong>
+          <p id="chk2Desc">No vale solo un mensajito: hasta que el usuario acepta, no se carga ningún script de rastreo ni analítica.</p>
+        </div>
+        <div class="check-item">
+          <span class="check-num" id="chk3Num">Comprobación 3</span>
+          <strong id="chk3Title">Visible en Google</strong>
+          <p id="chk3Desc">Revisamos que ningún ajuste bloquee la indexación para que tu negocio aparezca al buscarlo.</p>
+        </div>
+      </div>
+
+      <div class="google-box">
+        <span id="googleTipText">Pruébalo en Google buscando:</span>
+        <code>site:tudominio.com</code>
+        <span id="googleTipEnd" style="color:var(--muted);">Si no sale nada, algo la está bloqueando.</span>
+      </div>
+    </div>
+
+    <!-- 1. Plan Selection -->
+    <div class="card">
+      <div class="section-title" id="secPlanTitle">1. Elige Tu Plan de Página Web</div>
+      <p class="hint" id="secPlanHint">Compara qué incluye cada opción y toca la que mejor se adapte a tu negocio.</p>
+      <div class="plan-grid" id="planOptions">
+        <button type="button" class="plan-card" data-plan="Essential">
+          <div class="plan-top">
+            <span class="option-name" id="planEssName">Esencial</span>
+            <span class="plan-tag" id="planEssTag">Inicial</span>
+          </div>
+          <span class="option-desc" id="planEssDesc">Presencia rápida y limpia para que te encuentren fácil.</span>
+          <ul class="plan-list" id="planEssList"></ul>
+          <div class="plan-why" id="planEssWhy"></div>
+        </button>
+
+        <button type="button" class="plan-card active" data-plan="Business">
+          <div class="plan-top">
+            <span class="option-name" id="planBizName">Negocios (Business)</span>
+            <span class="plan-tag" id="planBizTag">Más elegido</span>
+          </div>
+          <span class="option-desc" id="planBizDesc">Pensada para restaurantes, tiendas y reservas diarias.</span>
+          <ul class="plan-list" id="planBizList"></ul>
+          <div class="plan-why" id="planBizWhy"></div>
+        </button>
+
+        <button type="button" class="plan-card" data-plan="Premium">
+          <div class="plan-top">
+            <span class="option-name" id="planPremName">Premium</span>
+            <span class="plan-tag" id="planPremTag">Marca total</span>
+          </div>
+          <span class="option-desc" id="planPremDesc">Experiencia completa para marcas en crecimiento.</span>
+          <ul class="plan-list" id="planPremList"></ul>
+          <div class="plan-why" id="planPremWhy"></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Look / Style Preview -->
+    <div class="card">
+      <div class="section-title" id="sec1Title">2. Elige un Estilo Visual (Vista Previa en Vivo)</div>
+      <p class="hint" id="sec1Hint">Toca un estilo para ver los colores aquí mismo e incluirlo en tu mensaje.</p>
+      <div class="grid-options" id="styleOptions">
+        <button type="button" class="option-btn active" data-style="Dark Modern">
+          <span class="option-name" id="styleDarkName">Modo Oscuro (Dark)</span>
+          <span class="option-desc" id="styleDarkDesc">Fondo oscuro moderno y buen contraste</span>
+        </button>
+        <button type="button" class="option-btn" data-style="Clean Light">
+          <span class="option-name" id="styleLightName">Modo Claro (Light)</span>
+          <span class="option-desc" id="styleLightDesc">Limpio, brillante y fácil de leer</span>
+        </button>
+        <button type="button" class="option-btn" data-style="Christmas Festive">
+          <span class="option-name" id="styleXmasName">Navideño / Festivo</span>
+          <span class="option-desc" id="styleXmasDesc">Toques festivos en rojo, verde y dorado</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Type of Website -->
+    <div class="card">
+      <div class="section-title" id="sec2Title">3. ¿Qué Tipo de Página Web Quieres?</div>
+      <div class="grid-options" id="typeOptions">
+        <button type="button" class="option-btn active" data-type="Restaurant & Ordering Menu">
+          <span class="option-name" id="typeRestName">Restaurante / Menú</span>
+          <span class="option-desc" id="typeRestDesc">Menú, fotos y pedidos directos</span>
+        </button>
+        <button type="button" class="option-btn" data-type="Hotel & Bookings">
+          <span class="option-name" id="typeHotelName">Hotel / Hospedaje</span>
+          <span class="option-desc" id="typeHotelDesc">Habitaciones, galería y reservas</span>
+        </button>
+        <button type="button" class="option-btn" data-type="Business / Brand Landing Page">
+          <span class="option-name" id="typeBizName">Negocio / Marca</span>
+          <span class="option-desc" id="typeBizDesc">Servicios, información y contacto</span>
+        </button>
+        <button type="button" class="option-btn" data-type="Custom / Other">
+          <span class="option-name" id="typeCustomName">Idea Personalizada</span>
+          <span class="option-desc" id="typeCustomDesc">Algo único que tengas en mente</span>
+        </button>
+      </div>
+
+      <label for="businessName" id="lblName">Tu Nombre o Nombre de Tu Negocio</label>
+      <input type="text" id="businessName" placeholder="ej. Faro del Gusto / Alejandro" />
+
+      <label for="howYouWantIt" id="lblDetails">¿Cómo Quieres Que Funcione y Se Vea?</label>
+      <textarea id="howYouWantIt" placeholder="Cuéntame sobre secciones, colores, menú, botones o funciones que quieres..."></textarea>
+
+      <label for="commentBox" id="lblComment">Comentario Extra (Nota Final)</label>
+      <textarea id="commentBox" placeholder="Algún comentario adicional, fecha o pregunta..."></textarea>
+    </div>
+
+    <!-- 4. Generated DM Message & Send -->
+    <div class="card">
+      <div class="section-title" id="sec3Title">4. Enviar Directo a Instagram DM</div>
+      <p class="hint" id="sec3Hint">
+        Al tocar <strong>Enviar a Instagram DM</strong> se copia tu mensaje y se abre Instagram para que solo pegues y envíes.
+      </p>
+      <div class="preview-box" id="messagePreview"></div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="sendDmBtn">Enviar a Instagram DM</button>
+        <button type="button" class="btn-secondary" id="copyBtn">Copiar Mensaje</button>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+
+    <!-- Footer with Legal Links -->
+    <footer class="policy-footer">
+      <span>AF WEBSITES</span>
+      <button type="button" class="policy-link-btn" onclick="openLegalModal('legal')" id="lnkLegal">Aviso Legal</button>
+      <button type="button" class="policy-link-btn" onclick="openLegalModal('privacy')" id="lnkPrivacy">Privacidad</button>
+      <button type="button" class="policy-link-btn" onclick="openLegalModal('cookies')" id="lnkCookies">Cookies</button>
+      <button type="button" class="policy-link-btn" onclick="showCookieBanner()" id="lnkCookiePrefs">Configurar Cookies</button>
+    </footer>
+  </div>
+
+  <!-- Cookie Consent Banner (Blocks non-essential scripts until accepted) -->
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Preferencias de cookies">
+    <div class="cookie-text" id="cookieBannerText">
+      <strong>Cookies de verdad:</strong> No cargamos analítica ni scripts de terceros hasta que tú lo aceptes. Puedes aceptar o rechazar en cualquier momento.
+    </div>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn cookie-accept" id="cookieAcceptBtn" onclick="setCookieConsent('accepted')">Aceptar cookies</button>
+      <button type="button" class="cookie-btn cookie-reject" id="cookieRejectBtn" onclick="setCookieConsent('rejected')">Rechazar</button>
+      <button type="button" class="cookie-btn cookie-reject" id="cookieMoreBtn" onclick="openLegalModal('cookies')">Ver política</button>
+    </div>
+  </div>
+
+  <!-- Legal Modal (Aviso Legal / Privacidad / Cookies) -->
+  <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="policyModalTitle">Documentación Legal — AF WEBSITES</h2>
+        <button type="button" class="close-modal-btn" id="closePolicyBtn">Cerrar</button>
+      </div>
+      <div class="modal-tabs">
+        <button type="button" class="tab-btn active" data-tab="legal" onclick="switchLegalTab('legal')" id="tabLegalBtn">Aviso Legal</button>
+        <button type="button" class="tab-btn" data-tab="privacy" onclick="switchLegalTab('privacy')" id="tabPrivacyBtn">Privacidad</button>
+        <button type="button" class="tab-btn" data-tab="cookies" onclick="switchLegalTab('cookies')" id="tabCookiesBtn">Cookies</button>
+      </div>
+      <div class="policy-list" id="policyListContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const INSTAGRAM_USERNAME = "alejos.websites";
+    const COOKIE_KEY = "af_websites_cookie_consent";
+    let currentLang = "es";
+    let selectedPlan = "Business";
+    let selectedStyle = "Dark Modern";
+    let selectedType = "Restaurant & Ordering Menu";
+    let activeLegalTab = "legal";
+    let nonEssentialLoaded = false;
+
+    const copyTextMap = {
+      es: {
+        toggleBtn: "Switch to English",
+        heroTitle: "Arma la Idea de Tu Página Web",
+        heroSubtitle: "Una web no es solo diseño, es todo lo que no se ve. Nosotros nos encargamos de eso; tú a lo tuyo, tu negocio.",
+        secItvTitle: "¿Tu web pasaría la ITV? Las 3 comprobaciones clave",
+        secItvHint: "Antes de publicar cualquier página en AF WEBSITES revisamos estos tres puntos para que esté lista de verdad:",
+        chk1Num: "Comprobación 1",
+        chk1Title: "Los papeles al día",
+        chk1Desc: "Aviso legal, política de privacidad y política de cookies visibles para evitar sanciones o reclamos.",
+        chk2Num: "Comprobación 2",
+        chk2Title: "Cookies de verdad",
+        chk2Desc: "No vale solo un mensajito: hasta que el usuario acepta, no se carga ningún script de rastreo ni analítica.",
+        chk3Num: "Comprobación 3",
+        chk3Title: "Visible en Google",
+        chk3Desc: "Revisamos que ningún ajuste bloquee la indexación para que tu negocio aparezca al buscarlo.",
+        googleTipText: "Pruébalo en Google buscando:",
+        googleTipEnd: "Si no sale nada, algo la está bloqueando.",
+        secPlanTitle: "1. Elige Tu Plan de Página Web",
+        secPlanHint: "Compara qué incluye cada opción y toca la que mejor se adapte a tu negocio.",
+        plans: {
+          ess: {
+            name: "Esencial",
+            tag: "Inicial",
+            desc: "Presencia rápida y limpia para que te encuentren fácil.",
+            items: [
+              "Página principal con tu logo y marca",
+              "Aviso legal, privacidad y cookies básicas",
+              "Horario en vivo y botón a WhatsApp / Instagram"
+            ],
+            why: "Por qué importa: Valida tu presencia digital rápido y sin fricción."
+          },
+          biz: {
+            name: "Negocios (Business)",
+            tag: "Más elegido",
+            desc: "Pensada para restaurantes, tiendas y reservas diarias.",
+            items: [
+              "Todo lo del plan Esencial",
+              "Menú o catálogo filtrable con carrito",
+              "Consentimiento real de cookies y listo para Google"
+            ],
+            why: "Por qué importa: Convierte visitas en pedidos y reservas listas para cerrar."
+          },
+          prem: {
+            name: "Premium",
+            tag: "Marca total",
+            desc: "Experiencia completa para marcas en crecimiento.",
+            items: [
+              "Todo lo del plan Negocios",
+              "Selector bilingüe ES / EN y galería curada",
+              "Dominio propio, SEO local y revisión técnica completa"
+            ],
+            why: "Por qué importa: Eleva tu marca y reduce preguntas repetitivas por DM."
+          }
+        },
+        sec1Title: "2. Elige un Estilo Visual (Vista Previa en Vivo)",
+        sec1Hint: "Toca un estilo para ver los colores aquí mismo e incluirlo en tu mensaje.",
+        styleDarkName: "Modo Oscuro (Dark)",
+        styleDarkDesc: "Fondo oscuro moderno y buen contraste",
+        styleLightName: "Modo Claro (Light)",
+        styleLightDesc: "Limpio, brillante y fácil de leer",
+        styleXmasName: "Navideño / Festivo",
+        styleXmasDesc: "Toques festivos en rojo, verde y dorado",
+        sec2Title: "3. ¿Qué Tipo de Página Web Quieres?",
+        typeRestName: "Restaurante / Menú",
+        typeRestDesc: "Menú, fotos y pedidos directos",
+        typeHotelName: "Hotel / Hospedaje",
+        typeHotelDesc: "Habitaciones, galería y reservas",
+        typeBizName: "Negocio / Marca",
+        typeBizDesc: "Servicios, información y contacto",
+        typeCustomName: "Idea Personalizada",
+        typeCustomDesc: "Algo único que tengas en mente",
+        lblName: "Tu Nombre o Nombre de Tu Negocio",
+        phName: "ej. Faro del Gusto / Alejandro",
+        lblDetails: "¿Cómo Quieres Que Funcione y Se Vea?",
+        phDetails: "Cuéntame sobre secciones, colores, menú, botones o funciones que quieres...",
+        lblComment: "Comentario Extra (Nota Final)",
+        phComment: "Algún comentario adicional, fecha o pregunta...",
+        sec3Title: "4. Enviar Directo a Instagram DM",
+        sec3Hint: "Al tocar Enviar a Instagram DM se copia tu mensaje y se abre Instagram para que solo pegues y envíes.",
+        sendBtn: "Enviar a Instagram DM",
+        copyBtn: "Copiar Mensaje",
+        copiedStatus: "¡Mensaje copiado! Pégalo en Instagram DM.",
+        dmStatus: "¡Copiado! Abriendo Instagram DM para que pegues y envíes.",
+        lnkLegal: "Aviso Legal",
+        lnkPrivacy: "Privacidad",
+        lnkCookies: "Cookies",
+        lnkCookiePrefs: "Configurar Cookies",
+        policyTitle: "Documentación Legal — AF WEBSITES",
+        closeBtn: "Cerrar",
+        cookieBannerText: "<strong>Cookies de verdad:</strong> No cargamos analítica ni scripts de terceros hasta que tú lo aceptes. Puedes aceptar o rechazar en cualquier momento.",
+        cookieAcceptBtn: "Aceptar cookies",
+        cookieRejectBtn: "Rechazar",
+        cookieMoreBtn: "Ver política",
+        legalTabs: {
+          legal: [
+            { title: "Titular y objeto del sitio", body: "AF WEBSITES ofrece diseño y desarrollo de páginas web a medida para negocios y marcas. Los contenidos, diseños y presupuestos enviados a través de esta web tienen fines informativos y de contacto directo." },
+            { title: "Canales oficiales de pago", body: "Todos los pagos de diseño, desarrollo o mantenimiento se coordinan únicamente mediante transferencia bancaria o depósito a cuentas oficiales confirmadas por escrito con AF WEBSITES." },
+            { title: "Propiedad de contenidos", body: "Cada cliente conserva los derechos sobre sus marcas, logotipos, fotografías y textos. AF WEBSITES entrega el sitio acordado conforme al alcance pactado por escrito." }
+          ],
+          privacy: [
+            { title: "Uso de datos de contacto", body: "Los datos ingresados en este formulario (nombre, negocio y detalles de tu web) se usan únicamente para preparar tu mensaje de consulta y enviarlo por Instagram DM. No se venden ni comparten con terceros." },
+            { title: "Responsabilidad y terceros", body: "Las demos y sitios publicados pueden apoyarse en servicios de terceros (hosting, dominios, WhatsApp, Instagram y mapas), sujetos a sus propias políticas de privacidad." }
+          ],
+          cookies: [
+            { title: "Bloqueo previo real", body: "En este sitio no se carga ningún script de rastreo ni analítica de terceros hasta que pulses «Aceptar cookies». Si eliges «Rechazar», se mantiene bloqueado." },
+            { title: "Preferencias guardadas", body: "Solo almacenamos localmente tu elección de cookies para no volver a mostrarte el aviso en cada visita. Puedes cambiarla en cualquier momento desde «Configurar Cookies» en el pie de página." }
+          ]
+        }
+      },
+      en: {
+        toggleBtn: "Cambiar a Español",
+        heroTitle: "Build Your Custom Website Request",
+        heroSubtitle: "A website isn't just design — it's everything you don't see. We handle that part so you can focus on your business.",
+        secItvTitle: "Would your site pass inspection? The 3 key checks",
+        secItvHint: "Before launching any site at AF WEBSITES, we check these three essentials so it's built right:",
+        chk1Num: "Check 1",
+        chk1Title: "Legal pages in place",
+        chk1Desc: "Legal notice, privacy policy, and cookie policy clearly accessible to prevent compliance issues.",
+        chk2Num: "Check 2",
+        chk2Title: "Real cookie blocking",
+        chk2Desc: "A banner isn't enough — no tracking or analytics scripts load until the visitor actually accepts.",
+        chk3Num: "Check 3",
+        chk3Title: "Visible on Google",
+        chk3Desc: "We make sure nothing blocks indexing so customers can actually find your business.",
+        googleTipText: "Test it on Google by searching:",
+        googleTipEnd: "If nothing shows up, something is blocking it.",
+        secPlanTitle: "1. Choose Your Website Plan",
+        secPlanHint: "Compare what each package includes and tap the one that fits your goals best.",
+        plans: {
+          ess: {
+            name: "Essential",
+            tag: "Starter",
+            desc: "Quick, clean online presence to get found fast.",
+            items: [
+              "Single landing page with your logo",
+              "Basic legal, privacy & cookie notice",
+              "Live hours & direct WhatsApp / Instagram button"
+            ],
+            why: "Why it matters: Gets your business online fast without friction."
+          },
+          biz: {
+            name: "Business",
+            tag: "Popular",
+            desc: "Built for restaurants, shops & daily bookings.",
+            items: [
+              "Everything in Essential",
+              "Filterable menu or product catalog + cart",
+              "Real cookie consent & Google indexing setup"
+            ],
+            why: "Why it matters: Turns visitors into ready-to-close orders and bookings."
+          },
+          prem: {
+            name: "Premium",
+            tag: "Full Brand",
+            desc: "High-impact experience for growing brands.",
+            items: [
+              "Everything in Business",
+              "Bilingual EN / ES switcher & custom gallery",
+              "Custom domain, local SEO & full technical check"
+            ],
+            why: "Why it matters: Elevates your brand and cuts repetitive DM questions."
+          }
+        },
+        sec1Title: "2. Choose a Visual Style (Live Preview)",
+        sec1Hint: "Tap a look to preview the colors right here and include it in your request.",
+        styleDarkName: "Dark Mode",
+        styleDarkDesc: "Sleek dark background & bold contrast",
+        styleLightName: "Light Mode",
+        styleLightDesc: "Bright, clean & easy to read",
+        styleXmasName: "Christmas / Holiday",
+        styleXmasDesc: "Festive red, green & gold accents",
+        sec2Title: "3. What Type of Website Do You Want?",
+        typeRestName: "Restaurant / Menu",
+        typeRestDesc: "Menu, photos & direct orders",
+        typeHotelName: "Hotel / Hospitality",
+        typeHotelDesc: "Rooms, gallery & inquiries",
+        typeBizName: "Business / Brand",
+        typeBizDesc: "Services, info & contact",
+        typeCustomName: "Custom Idea",
+        typeCustomDesc: "Something unique you have in mind",
+        lblName: "Your Name or Business Name",
+        phName: "e.g. Faro del Gusto / Alex",
+        lblDetails: "How Do You Want It to Work & Look?",
+        phDetails: "Tell me about sections, colors, menu items, buttons, or features you want...",
+        lblComment: "Extra Comment (Bottom Note)",
+        phComment: "Any extra comment, timeline, or question...",
+        sec3Title: "4. Send Directly to Instagram DM",
+        sec3Hint: "Tapping Send to Instagram DM copies your message and opens Instagram so you can paste & send right away.",
+        sendBtn: "Send to Instagram DM",
+        copyBtn: "Copy Message",
+        copiedStatus: "Message copied! Paste it into Instagram DM.",
+        dmStatus: "Copied to clipboard! Opening Instagram DM so you can paste and send.",
+        lnkLegal: "Legal Notice",
+        lnkPrivacy: "Privacy",
+        lnkCookies: "Cookies",
+        lnkCookiePrefs: "Cookie Settings",
+        policyTitle: "Legal Documentation — AF WEBSITES",
+        closeBtn: "Close",
+        cookieBannerText: "<strong>Real cookie control:</strong> No analytics or third-party scripts load until you accept. You can accept or reject at any time.",
+        cookieAcceptBtn: "Accept cookies",
+        cookieRejectBtn: "Reject",
+        cookieMoreBtn: "View policy",
+        legalTabs: {
+          legal: [
+            { title: "Owner & Site Purpose", body: "AF WEBSITES provides custom website design and development for businesses and brands. Content, previews, and quotes shared here are for informational and direct contact purposes." },
+            { title: "Official Payment Channels", body: "All payments for design, development, or updates are coordinated solely via direct bank transfer or deposit to official accounts confirmed in writing by AF WEBSITES." },
+            { title: "Content Ownership", body: "Clients retain ownership of their trademarks, logos, photos, and text. AF WEBSITES delivers each project according to the agreed written scope." }
+          ],
+          privacy: [
+            { title: "Use of Contact Data", body: "Details entered in this builder (name, business, and project notes) are used only to generate your Instagram DM inquiry and are never sold to third parties." },
+            { title: "Third-Party Services", body: "Published sites and demos rely on third-party platforms (hosting, domains, WhatsApp, Instagram, and maps), each governed by its own privacy policy." }
+          ],
+          cookies: [
+            { title: "Prior Blocking", body: "No tracking or third-party analytics scripts load on this site until you click 'Accept cookies'. Clicking 'Reject' keeps them blocked." },
+            { title: "Saved Preferences", body: "We only store your cookie choice locally so we don't ask on every visit. You can update it anytime via 'Cookie Settings' in the footer." }
+          ]
+        }
+      }
+    };
+
+    const businessNameEl = document.getElementById("businessName");
+    const howYouWantItEl = document.getElementById("howYouWantIt");
+    const commentBoxEl = document.getElementById("commentBox");
+    const previewEl = document.getElementById("messagePreview");
+    const statusEl = document.getElementById("statusMsg");
+    const policyModal = document.getElementById("policyModal");
+    const cookieBanner = document.getElementById("cookieBanner");
+
+    function loadNonEssentialScripts() {
+      if (nonEssentialLoaded) return;
+      nonEssentialLoaded = true;
+      // Aquí irían tus scripts de analítica o píxeles (ej. GA4 / Meta Pixel)
+      // Solo se ejecutan cuando el usuario pulsa "Aceptar cookies".
+    }
+
+    function setCookieConsent(choice) {
+      localStorage.setItem(COOKIE_KEY, choice);
+      cookieBanner.classList.remove("show");
+      if (choice === "accepted") {
+        loadNonEssentialScripts();
+      }
+    }
+
+    function initCookieBanner() {
+      const saved = localStorage.getItem(COOKIE_KEY);
+      if (saved === "accepted") {
+        loadNonEssentialScripts();
+      } else if (!saved) {
+        cookieBanner.classList.add("show");
+      }
+    }
+
+    function showCookieBanner() {
+      cookieBanner.classList.add("show");
+    }
+
+    function selectLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      applyTranslations();
+      document.getElementById("welcomeScreen").style.display = "none";
+      document.getElementById("mainApp").classList.add("visible");
+      updatePreview();
+      initCookieBanner();
+    }
+
+    function renderPlans() {
+      const t = copyTextMap[currentLang];
+      document.getElementById("secPlanTitle").textContent = t.secPlanTitle;
+      document.getElementById("secPlanHint").textContent = t.secPlanHint;
+
+      const fillPlan = (prefix, data) => {
+        document.getElementById(`${prefix}Name`).textContent = data.name;
+        document.getElementById(`${prefix}Tag`).textContent = data.tag;
+        document.getElementById(`${prefix}Desc`).textContent = data.desc;
+        document.getElementById(`${prefix}List`).innerHTML = data.items.map((item) => `<li>${item}</li>`).join("");
+        document.getElementById(`${prefix}Why`).textContent = data.why;
+      };
+
+      fillPlan("planEss", t.plans.ess);
+      fillPlan("planBiz", t.plans.biz);
+      fillPlan("planPrem", t.plans.prem);
+    }
+
+    function switchLegalTab(tab) {
+      activeLegalTab = tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      renderLegalContent();
+    }
+
+    function openLegalModal(tab) {
+      switchLegalTab(tab);
+      policyModal.classList.add("open");
+    }
+
+    function renderLegalContent() {
+      const t = copyTextMap[currentLang];
+      document.getElementById("policyModalTitle").textContent = t.policyTitle;
+      document.getElementById("closePolicyBtn").textContent = t.closeBtn;
+      document.getElementById("tabLegalBtn").textContent = t.lnkLegal;
+      document.getElementById("tabPrivacyBtn").textContent = t.lnkPrivacy;
+      document.getElementById("tabCookiesBtn").textContent = t.lnkCookies;
+
+      const items = t.legalTabs[activeLegalTab] || [];
+      document.getElementById("policyListContent").innerHTML = items
+        .map(
+          (p) => `
+            <div class="policy-item">
+              <strong>${p.title}</strong>
+              <div>${p.body}</div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function applyTranslations() {
+      const t = copyTextMap[currentLang];
+      document.getElementById("toggleLangBtn").textContent = t.toggleBtn;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+
+      document.getElementById("secItvTitle").textContent = t.secItvTitle;
+      document.getElementById("secItvHint").textContent = t.secItvHint;
+      document.getElementById("chk1Num").textContent = t.chk1Num;
+      document.getElementById("chk1Title").textContent = t.chk1Title;
+      document.getElementById("chk1Desc").textContent = t.chk1Desc;
+      document.getElementById("chk2Num").textContent = t.chk2Num;
+      document.getElementById("chk2Title").textContent = t.chk2Title;
+      document.getElementById("chk2Desc").textContent = t.chk2Desc;
+      document.getElementById("chk3Num").textContent = t.chk3Num;
+      document.getElementById("chk3Title").textContent = t.chk3Title;
+      document.getElementById("chk3Desc").textContent = t.chk3Desc;
+      document.getElementById("googleTipText").textContent = t.googleTipText;
+      document.getElementById("googleTipEnd").textContent = t.googleTipEnd;
+
+      document.getElementById("sec1Title").textContent = t.sec1Title;
+      document.getElementById("sec1Hint").textContent = t.sec1Hint;
+      document.getElementById("styleDarkName").textContent = t.styleDarkName;
+      document.getElementById("styleDarkDesc").textContent = t.styleDarkDesc;
+      document.getElementById("styleLightName").textContent = t.styleLightName;
+      document.getElementById("styleLightDesc").textContent = t.styleLightDesc;
+      document.getElementById("styleXmasName").textContent = t.styleXmasName;
+      document.getElementById("styleXmasDesc").textContent = t.styleXmasDesc;
+      document.getElementById("sec2Title").textContent = t.sec2Title;
+      document.getElementById("typeRestName").textContent = t.typeRestName;
+      document.getElementById("typeRestDesc").textContent = t.typeRestDesc;
+      document.getElementById("typeHotelName").textContent = t.typeHotelName;
+      document.getElementById("typeHotelDesc").textContent = t.typeHotelDesc;
+      document.getElementById("typeBizName").textContent = t.typeBizName;
+      document.getElementById("typeBizDesc").textContent = t.typeBizDesc;
+      document.getElementById("typeCustomName").textContent = t.typeCustomName;
+      document.getElementById("typeCustomDesc").textContent = t.typeCustomDesc;
+      document.getElementById("lblName").textContent = t.lblName;
+      businessNameEl.placeholder = t.phName;
+      document.getElementById("lblDetails").textContent = t.lblDetails;
+      howYouWantItEl.placeholder = t.phDetails;
+      document.getElementById("lblComment").textContent = t.lblComment;
+      commentBoxEl.placeholder = t.phComment;
+      document.getElementById("sec3Title").textContent = t.sec3Title;
+      document.getElementById("sec3Hint").textContent = t.sec3Hint;
+      document.getElementById("sendDmBtn").textContent = t.sendBtn;
+      document.getElementById("copyBtn").textContent = t.copyBtn;
+
+      document.getElementById("lnkLegal").textContent = t.lnkLegal;
+      document.getElementById("lnkPrivacy").textContent = t.lnkPrivacy;
+      document.getElementById("lnkCookies").textContent = t.lnkCookies;
+      document.getElementById("lnkCookiePrefs").textContent = t.lnkCookiePrefs;
+
+      document.getElementById("cookieBannerText").innerHTML = t.cookieBannerText;
+      document.getElementById("cookieAcceptBtn").textContent = t.cookieAcceptBtn;
+      document.getElementById("cookieRejectBtn").textContent = t.cookieRejectBtn;
+      document.getElementById("cookieMoreBtn").textContent = t.cookieMoreBtn;
+
+      statusEl.textContent = "";
+      renderPlans();
+      renderLegalContent();
+    }
+
+    document.getElementById("toggleLangBtn").addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "es" : "en";
+      document.documentElement.lang = currentLang;
+      applyTranslations();
+      updatePreview();
+    });
+
+    document.getElementById("closePolicyBtn").addEventListener("click", () => {
+      policyModal.classList.remove("open");
+    });
+
+    policyModal.addEventListener("click", (e) => {
+      if (e.target === policyModal) policyModal.classList.remove("open");
+    });
+
+    function applyThemeClass(styleName) {
+      document.body.classList.remove("theme-dark", "theme-light", "theme-christmas");
+      if (styleName === "Clean Light") {
+        document.body.classList.add("theme-light");
+      } else if (styleName === "Christmas Festive") {
+        document.body.classList.add("theme-christmas");
+      } else {
+        document.body.classList.add("theme-dark");
+      }
+    }
+
+    function buildMessage() {
+      const isEs = currentLang === "es";
+      const name = businessNameEl.value.trim() || (isEs ? "No especificado" : "Not specified");
+      const details = howYouWantItEl.value.trim() || (isEs ? "No especificado" : "Not specified");
+      const comment = commentBoxEl.value.trim() || (isEs ? "Ninguno" : "None");
+
+      if (isEs) {
+        return [
+          "¡Hola AF WEBSITES! Quiero solicitar una página web:",
+          `- Idioma preferido: Español`,
+          `- Plan elegido: ${selectedPlan}`,
+          `- Nombre / Negocio: ${name}`,
+          `- Tipo de web: ${selectedType}`,
+          `- Estilo visual: ${selectedStyle}`,
+          `- Cómo la quiero: ${details}`,
+          `- Comentario: ${comment}`
+        ].join("\n");
+      }
+
+      return [
+        "Hi AF WEBSITES! I want to request a website:",
+        `- Preferred Language: English`,
+        `- Selected Plan: ${selectedPlan}`,
+        `- Name / Business: ${name}`,
+        `- Website Type: ${selectedType}`,
+        `- Visual Style: ${selectedStyle}`,
+        `- How I want it: ${details}`,
+        `- Comment: ${comment}`
+      ].join("\n");
+    }
+
+    function updatePreview() {
+      previewEl.textContent = buildMessage();
+    }
+
+    document.querySelectorAll("#planOptions .plan-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#planOptions .plan-card").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedPlan = btn.dataset.plan;
+        updatePreview();
+      });
+    });
+
+    document.querySelectorAll("#styleOptions .option-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#styleOptions .option-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedStyle = btn.dataset.style;
+        applyThemeClass(selectedStyle);
+        updatePreview();
+      });
+    });
+
+    document.querySelectorAll("#typeOptions .option-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#typeOptions .option-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedType = btn.dataset.type;
+        updatePreview();
+      });
+    });
+
+    [businessNameEl, howYouWantItEl, commentBoxEl].forEach((input) => {
+      input.addEventListener("input", updatePreview);
+    });
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(temp);
+        return ok;
+      }
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const ok = await copyText(buildMessage());
+      if (ok) {
+        statusEl.textContent = copyTextMap[currentLang].copiedStatus;
+      }
+    });
+
+    document.getElementById("sendDmBtn").addEventListener("click", async () => {
+      const msg = buildMessage();
+      await copyText(msg);
+      const igUrl = `https://ig.me/m/${encodeURIComponent(INSTAGRAM_USERNAME)}`;
+      statusEl.textContent = copyTextMap[currentLang].dmStatus;
+      window.open(igUrl, "_blank", "noopener,noreferrer");
+    });
+
+    renderPlans();
+    renderLegalContent();
+    updatePreview();
+  </script>
+</body>
+</html>
